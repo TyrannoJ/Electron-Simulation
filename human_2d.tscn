@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyjwcutg4t3ng"]
+
+[ext_resource type="Script" uid="uid://cpj30soa2r4j0" path="res://human_2d.gd" id="1_2kfsd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kfsd"]
+size = Vector2(76.5, 62.5)
+
+[node name="Human2D" type="StaticBody2D" groups=["humans"]]
+script = ExtResource("1_2kfsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.25, 2.25)
+shape = SubResource("RectangleShape2D_2kfsd")
+
+[node name="Human" type="ColorRect" parent="."]
+offset_left = -38.0
+offset_top = -30.0
+offset_right = 42.0
+offset_bottom = 37.0
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, 100)
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+target_position = Vector2(0, -100)
+
+[node name="RayCast2D3" type="RayCast2D" parent="."]
+target_position = Vector2(100, 0)
+
+[node name="RayCast2D4" type="RayCast2D" parent="."]
+target_position = Vector2(-100, 0)
+
+[node name="Zombie" type="ColorRect" parent="."]
+visible = false
+offset_left = -38.0
+offset_top = -30.0
+offset_right = 42.0
+offset_bottom = 37.0
+color = Color(0, 0.55, 0.15583332, 1)

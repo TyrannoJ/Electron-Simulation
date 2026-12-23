@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://basnxgr2dd8w"]
+
+[ext_resource type="Script" uid="uid://ctnrwaoygsk63" path="res://human.gd" id="1_11jcu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ay4o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_11jcu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ay4o"]
+albedo_color = Color(0.04249996, 0.51, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_86l0o"]
+material = SubResource("StandardMaterial3D_8ay4o")
+
+[node name="Human" type="StaticBody3D" groups=["humans"]]
+script = ExtResource("1_11jcu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_8ay4o")
+
+[node name="Human" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_11jcu")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(2, 0, 0)
+
+[node name="RayCast3D2" type="RayCast3D" parent="."]
+target_position = Vector3(-2, 0, 0)
+
+[node name="RayCast3D3" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, 2)
+
+[node name="RayCast3D4" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -2)
+
+[node name="Zombie" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("BoxMesh_86l0o")

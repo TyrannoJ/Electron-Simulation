@@ -1,0 +1,138 @@
+[gd_scene load_steps=3 format=3 uid="uid://1vvpv12cfdd4"]
+
+[ext_resource type="Script" uid="uid://bx18uisnr52ok" path="res://world_2d.gd" id="1_laysq"]
+[ext_resource type="PackedScene" uid="uid://cyjwcutg4t3ng" path="res://human_2d.tscn" id="2_hmjmd"]
+
+[node name="World2D" type="Node2D"]
+script = ExtResource("1_laysq")
+human = ExtResource("2_hmjmd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 646.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Density_Slider" type="HSlider" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 229.0
+offset_bottom = 87.0
+step = 0.01
+value = 60.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Density_Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 68.0
+offset_right = 234.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 30
+text = "100"
+metadata/_edit_use_anchors_ = true
+
+[node name="Current_Density_Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 269.0
+offset_bottom = 162.0
+theme_override_font_sizes/font_size = 30
+text = "100"
+metadata/_edit_use_anchors_ = true
+
+[node name="Start_Simulation" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_top = 567.0
+offset_right = 205.0
+offset_bottom = 644.0
+theme_override_font_sizes/font_size = 50
+text = "Start"
+metadata/_edit_use_anchors_ = true
+
+[node name="Stop_Simulation" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_top = 489.0
+offset_right = 205.0
+offset_bottom = 566.0
+theme_override_font_sizes/font_size = 50
+text = "Stop
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Iteration_time" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 1008.0
+offset_top = 3.0
+offset_right = 1153.0
+offset_bottom = 72.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Regenerate" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 861.0
+offset_top = 569.0
+offset_right = 1146.0
+offset_bottom = 646.0
+theme_override_font_sizes/font_size = 50
+text = "Regenerate
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Infect" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 939.0
+offset_top = 490.0
+offset_right = 1144.0
+offset_bottom = 567.0
+theme_override_font_sizes/font_size = 50
+text = "Infect
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Infected_Number" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17289314
+anchor_top = 0.77863777
+anchor_right = 0.17289314
+anchor_bottom = 0.77863777
+offset_left = 8.0
+offset_top = 68.0
+offset_right = 234.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 30
+text = "100"
+metadata/_edit_use_anchors_ = true
+
+[node name="People_Number" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17463076
+anchor_top = 0.8281734
+anchor_right = 0.17463076
+anchor_bottom = 0.8281734
+offset_left = 8.0
+offset_top = 68.0
+offset_right = 234.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 30
+text = "10
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Iteration_Timer" type="Timer" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 327)
+zoom = Vector2(0.1, 0.1)
+
+[connection signal="pressed" from="CanvasLayer/Control/Start_Simulation" to="." method="_on_start_simulation_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Stop_Simulation" to="." method="_on_stop_simulation_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Regenerate" to="." method="_on_regenerate_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/Infect" to="." method="_on_infect_pressed"]
+[connection signal="timeout" from="Iteration_Timer" to="." method="_on_iteration_timer_timeout"]
