@@ -1,106 +1,61 @@
-extends Node3D
-@export var human:PackedScene
-@onready var density_slider=$CanvasLayer/Control/Density_Slider
-@onready var density_label=$CanvasLayer/Control/Density_Label
-@onready var current_density=$CanvasLayer/Control/Current_Density_Label
-@onready var start_button=$CanvasLayer/Control/Start_Simulation
-@onready var iteration_timer=$Iteration_Timer
-@onready var iteration_time=$CanvasLayer/Control/Iteration_time
-@onready var regenerate=$CanvasLayer/Control/Regenerate
-@onready var infect=$CanvasLayer/Control/Infect
-@onready var auto_mode=$CanvasLayer/Control/Auto
-@onready var infected_label=$CanvasLayer/Control/Infected_Number
-@onready var people_label=$CanvasLayer/Control/People_Number
-var last_infected_number=0
-var infected_number=0
-var max_x=100
-var max_z=100
-var step_width=2
-var threshold=60
-var last_threshold=60
-var human_list=[]
-var current_iteration=0
-var time=0.1
-func _ready() -> void:
-	spawn_humans()
-func spawn_humans():
-	threshold=float(density_slider.value)
-	last_threshold=threshold
-	current_density.text="Current Density: "+str(last_threshold)
-	for x in range(0,max_x,step_width):
-		for z in range(0,max_z,step_width):
-			if randf_range(0,100)<threshold:
-				var hu=human.instantiate()
-				add_child(hu)
-				hu.position=Vector3(x,0,z)
-				human_list.append(hu)
+extends Node2D
+
+@onready var click=$click
+@export var charge:PackedScene
+@onready var camera=$Camera2D
+@export var test_charge:PackedScene
+@onready var static_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer/static_charge
+@onready var moving_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2/moving_charge
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
+			if camera.zoom.x>=0.5:
+				camera.zoom*=Vector2(0.9,0.9)#-=Vector2(0.05,0.05)
+		elif event.button_index==MOUSE_BUTTON_WHEEL_UP:
+			if camera.zoom.x<=5:
+				camera.zoom*=Vector2(1.1,1.1)#+=Vector2(0.05,0.05)
+	
+func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index==1 and event.is_pressed():
+			var new_charge=charge.instantiate()
+			new_charge.position=get_global_mouse_position()
+			var positive_charge
+			add_child(new_charge)
+			if static_switch.button_pressed:
+				new_charge.initialize(false)
 				
-func _unhandled_input(_event):
-	if Input.is_action_just_pressed("map"):
-		for hu in human_list:
-			hu.queue_free()
-		human_list.clear()
-		spawn_humans()
+				positive_charge=false
+			else:
+				new_charge.initialize(true)
+				
+				positive_charge=true
+			
+			Global.charges.append([new_charge.position,positive_charge])
+		elif event.button_index==2 and event.is_pressed():
+			var test=test_charge.instantiate()
+			test.position=get_global_mouse_position()
+			add_child(test)
+			if moving_switch.button_pressed:
+				test.initialize(false)
+			else:
+				test.initialize(true)
+			
+			
 func _process(delta: float) -> void:
-	density_label.text=str(density_slider.value)
-	iteration_time.text=str(round_to_decimals($Iteration_Timer.time_left,2))
-	
-	infected_label.text="Number of Infected: "+str(infected_number)
-	people_label.text="Number of People: "+str(len(human_list))
-	
-	
-func round_to_decimals(value: float, decimals: int) -> float:
-	var factor = pow(10, decimals)
-	return round(value * factor) / factor
-	
-
-func infect_random():
-	var next_zombie=randi_range(0,len(human_list)-1)
-	human_list[next_zombie].infect(current_iteration)
+	if Input.is_action_pressed("up"):
+		camera.position.y-=10
+	if Input.is_action_pressed("down"):
+		camera.position.y+=10
+	if Input.is_action_pressed("right"):
+		camera.position.x+=10
+	if Input.is_action_pressed("left"):
+		camera.position.x-=10
 
 
 
-func _on_start_simulation_pressed() -> void:
-	if iteration_timer.paused:
-		iteration_timer.paused=false
-	else:
-		iteration_timer.start(time)
-
-#func auto():
-	
 
 
-func _on_stop_simulation_pressed() -> void:
-	iteration_timer.paused=true
-
-
-func _on_iteration_timer_timeout() -> void:
-	var counter=0
-	for hu in human_list:
-		if hu.zombie==true:
-			counter+=1
-	infected_number=counter
-	Global.next_iteration.emit()
-	current_iteration+=1
-	last_infected_number=infected_number
-	
-	
-
-
-func _on_regenerate_pressed() -> void:
-	infected_number=0
-	iteration_timer.stop()
-	current_iteration=0
-	for hu in human_list:
-		hu.queue_free()
-	human_list.clear()
-	spawn_humans()
-
-
-func _on_infect_pressed() -> void:
-	infect_random()
-
-
-func _on_auto_pressed() -> void:
-	#auto()
-	pass
+func _on_time_slider_value_changed(value: float) -> void:
+	Engine.time_scale=value

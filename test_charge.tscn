@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bcynngvxok3vg"]
+
+[ext_resource type="Script" uid="uid://vnvxk7uwentq" path="res://test_charge.gd" id="1_cf77x"]
+
+[sub_resource type="Gradient" id="Gradient_1ju4u"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.04819277, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pt81k"]
+gradient = SubResource("Gradient_1ju4u")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.6695652, 0.65652174)
+
+[sub_resource type="Gradient" id="Gradient_ng6od"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.04819277, 1)
+colors = PackedColorArray(0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_01f7t"]
+gradient = SubResource("Gradient_ng6od")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.6695652, 0.65652174)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cf77x"]
+radius = 7.071068
+
+[node name="test_charge" type="RigidBody2D" unique_id=775198036]
+collision_mask = 2
+gravity_scale = 0.0
+script = ExtResource("1_cf77x")
+
+[node name="positive" type="Sprite2D" parent="." unique_id=1685660011]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = SubResource("GradientTexture2D_pt81k")
+
+[node name="negative" type="Sprite2D" parent="." unique_id=1678002030]
+visible = false
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+texture = SubResource("GradientTexture2D_01f7t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290302521]
+shape = SubResource("CircleShape2D_cf77x")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1490271105]
+points = PackedVector2Array(0, 0, 16, -13)
+width = 2.0
+
+[node name="head" type="Polygon2D" parent="." unique_id=649355543]
+position = Vector2(17, -16)
+polygon = PackedVector2Array(-2, 0, 2, 0, 0, -6)
