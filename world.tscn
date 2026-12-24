@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://dsbe2e2dyydmk" path="res://world.gd" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://b55mpus2161kb" path="res://charge.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://bcynngvxok3vg" path="res://test_charge.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://bewfe5qn76bpd" path="res://red_pixel.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://udalpmreoadh" path="res://blue_pixel.tscn" id="5_036b0"]
 
 [sub_resource type="Gradient" id="Gradient_aqk2v"]
 offsets = PackedFloat32Array(0)
@@ -35,6 +37,14 @@ border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Theme" id="Theme_tlwt5"]
 Panel/styles/panel = SubResource("StyleBoxFlat_aqk2v")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_036b0"]
+scenes/1/scene = ExtResource("4_aqk2v")
+scenes/2/scene = ExtResource("5_036b0")
+
+[sub_resource type="TileSet" id="TileSet_t4qo1"]
+tile_size = Vector2i(2, 2)
+sources/0 = SubResource("TileSetScenesCollectionSource_036b0")
 
 [node name="world" type="Node2D" unique_id=2068958473]
 script = ExtResource("1_f3sb7")
@@ -152,6 +162,9 @@ min_value = 0.1
 max_value = 1.0
 step = 0.01
 value = 1.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=759271475]
+tile_set = SubResource("TileSet_t4qo1")
 
 [connection signal="input_event" from="click" to="." method="_on_click_input_event"]
 [connection signal="value_changed" from="CanvasLayer/menu/Panel/VBoxContainer/time_slider" to="." method="_on_time_slider_value_changed"]

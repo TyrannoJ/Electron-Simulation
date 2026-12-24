@@ -9,14 +9,11 @@ colors = PackedColorArray(1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hhcb3"]
 gradient = SubResource("Gradient_ng6od")
-width = 128
-height = 128
+width = 1024
+height = 1024
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.6695652, 0.65652174)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_t4qo1"]
-radius = 14.0
 
 [sub_resource type="Gradient" id="Gradient_1ju4u"]
 interpolation_mode = 1
@@ -25,11 +22,17 @@ colors = PackedColorArray(0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_1ju4u"]
 gradient = SubResource("Gradient_1ju4u")
-width = 128
-height = 128
+width = 1024
+height = 1024
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.6695652, 0.65652174)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ng6od"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t4qo1"]
+radius = 14.0
 
 [node name="charge" type="StaticBody2D" unique_id=621640924]
 texture_filter = 1
@@ -38,12 +41,19 @@ script = ExtResource("1_ng6od")
 
 [node name="positive" type="Sprite2D" parent="." unique_id=246505243]
 texture_filter = 1
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.06, 0.06)
 texture = SubResource("GradientTexture2D_hhcb3")
+
+[node name="negative" type="Sprite2D" parent="." unique_id=1911182442]
+scale = Vector2(0.06, 0.06)
+texture = SubResource("GradientTexture2D_1ju4u")
+
+[node name="input_area" type="Area2D" parent="." unique_id=554045153]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="input_area" unique_id=1938758345]
+shape = SubResource("CircleShape2D_ng6od")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1748166947]
 shape = SubResource("CircleShape2D_t4qo1")
 
-[node name="negative" type="Sprite2D" parent="." unique_id=1911182442]
-scale = Vector2(0.5, 0.5)
-texture = SubResource("GradientTexture2D_1ju4u")
+[connection signal="input_event" from="input_area" to="." method="_on_input_area_input_event"]
