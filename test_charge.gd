@@ -16,6 +16,7 @@ func initialize(charge):
 		
 func _physics_process(delta: float) -> void:
 	var forces=[]
+	line.global_rotation=0
 	for p in Global.charges:
 		var r=position.distance_to(p[0])
 		var e0=8.8541878128*10e-12
@@ -30,7 +31,8 @@ func _physics_process(delta: float) -> void:
 	var final_force=Vector2.ZERO
 	for f in forces:
 		final_force+=f
-	line.set_point_position(1,final_force*3)
-	head.position=final_force*3
-	head.rotation=final_force.angle()+PI/2
+	
 	constant_force=final_force
+	line.set_point_position(1,constant_force*3)
+	head.position=constant_force*3
+	head.rotation=constant_force.angle()+PI/2

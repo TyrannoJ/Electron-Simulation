@@ -29,7 +29,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.6695652, 0.65652174)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cf77x"]
-radius = 7.071068
+radius = 3.0
 
 [node name="test_charge" type="RigidBody2D" unique_id=775198036]
 collision_mask = 2
@@ -38,13 +38,13 @@ script = ExtResource("1_cf77x")
 
 [node name="positive" type="Sprite2D" parent="." unique_id=1685660011]
 texture_filter = 1
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.1, 0.1)
 texture = SubResource("GradientTexture2D_pt81k")
 
 [node name="negative" type="Sprite2D" parent="." unique_id=1678002030]
 visible = false
 texture_filter = 1
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.1, 0.1)
 texture = SubResource("GradientTexture2D_01f7t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=290302521]

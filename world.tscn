@@ -14,7 +14,7 @@ colors = PackedColorArray(0, 0, 0, 1)
 gradient = SubResource("Gradient_aqk2v")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hhcb3"]
-size = Vector2(1184, 672)
+size = Vector2(4963, 4585)
 
 [sub_resource type="Gradient" id="Gradient_tlwt5"]
 interpolation_mode = 1
@@ -62,9 +62,9 @@ texture = SubResource("GradientTexture2D_ckxbf")
 
 [node name="click" type="Area2D" parent="." unique_id=912675474]
 position = Vector2(583, 333)
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="click" unique_id=1761617672]
+position = Vector2(6.5, -11.5)
 shape = SubResource("RectangleShape2D_hhcb3")
 
 [node name="Sprite2D" type="Sprite2D" parent="click" unique_id=1719492234]

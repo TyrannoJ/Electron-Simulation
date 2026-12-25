@@ -7,7 +7,11 @@ extends Node2D
 @onready var static_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer/static_charge
 @onready var moving_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2/moving_charge
 @onready var tilemap=$TileMapLayer
-
+@onready var top_notifier=$click/Top
+@onready var bottom_notifier=$click/Bottom
+@onready var left_notifier=$click/Left
+@onready var right_notifier=$click/Right
+var radius=10
 func _ready() -> void:
 	Global.moving.connect(on_charge_moved)
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,12 +23,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			if camera.zoom.x<=5:
 				camera.zoom*=Vector2(1.1,1.1)#+=Vector2(0.05,0.05)
 	if Input.is_action_just_pressed("potential"):
+		print(Global.charges)
 		for x in range(0,600):
 			
 			for y in range(0,400):
 				var potential=0
 				for p in Global.charges:
-					var pos=Vector2(x*2,y*2)
+					var pos=Vector2(x*2+1,y*2+1)
 					var r=pos.distance_to(p[0])
 					var e0=8.8541878128*10e-12
 					var pot=0
@@ -44,48 +49,60 @@ func _unhandled_input(event: InputEvent) -> void:
 					tilemap.erase_cell(Vector2i(x,y))
 					
 		tilemap.show()
-	
+	if event is InputEventMouseButton and event.button_index==1 and event.is_released():
+		Global.moved_charges=false
+		
 #func _ready() -> void:
 	#tilemap.set_cell(Vector2i(0,0),0,Vector2i(0,0),1)
 func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
-		if event.button_index==1 and event.is_pressed():
-			var new_charge=charge.instantiate()
-			new_charge.position=get_global_mouse_position()
-			var positive_charge
-			add_child(new_charge)
-			if static_switch.button_pressed:
-				new_charge.initialize(false,len(Global.charges))
-				positive_charge=false
-			else:
-				new_charge.initialize(true,len(Global.charges)) 
-				positive_charge=true
-			
-			Global.charges.append([new_charge.position,positive_charge])
+		if event.button_index==1 and event.is_pressed() :
+			print(Global.charges)
+			var placeable=true
+			for c in Global.charges:
+				
+				if get_global_mouse_position().distance_to(c[0]) <=14:
+					placeable=false
+			if placeable:
+				var new_charge=charge.instantiate()
+				new_charge.position=get_global_mouse_position()
+				var positive_charge
+				add_child(new_charge)
+				if static_switch.button_pressed:
+					new_charge.initialize(false,len(Global.charges))
+					positive_charge=false
+				else:
+					new_charge.initialize(true,len(Global.charges)) 
+					positive_charge=true
+				new_charge.scale=Vector2(0.5,0.5)
+				Global.charges.append([new_charge.position,positive_charge])
 		elif event.button_index==2 and event.is_pressed():
 			var test=test_charge.instantiate()
 			test.position=get_global_mouse_position()
 			add_child(test)
+			test.scale=Vector2(0.7,0.7)
 			if moving_switch.button_pressed:
 				test.initialize(false)
 			else:
 				test.initialize(true)
 	if event is InputEventMouseMotion and event.button_mask==MOUSE_BUTTON_MASK_MIDDLE:
-		camera.position-=event.relative
+		
+		camera.position-=event.relative*1/camera.zoom
 		
 			
 		
 			
 			
 func _process(delta: float) -> void:
-	if Input.is_action_pressed("up"):
-		camera.position.y-=10
-	if Input.is_action_pressed("down"):
-		camera.position.y+=10
-	if Input.is_action_pressed("right"):
-		camera.position.x+=10
-	if Input.is_action_pressed("left"):
-		camera.position.x-=10
+	pass
+	#if Input.is_action_pressed("up") :
+		#camera.position.y-=10
+	#if Input.is_action_pressed("down") :
+		#camera.position.y+=10
+	#if Input.is_action_pressed("right") :
+		#camera.position.x+=10
+	#if Input.is_action_pressed("left") :
+		#camera.position.x-=10
 
 
 func on_charge_moved():

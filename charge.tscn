@@ -29,10 +29,10 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.6695652, 0.65652174)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ng6od"]
-radius = 20.024984
+radius = 30.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t4qo1"]
-radius = 14.0
+radius = 14.3178215
 
 [node name="charge" type="StaticBody2D" unique_id=621640924]
 texture_filter = 1
