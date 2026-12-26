@@ -8,11 +8,14 @@ var moved=false
 var charge_number=1
 var potential_timer=0
 var old_position
+var positive_charge=false
 func initialize(charge,ind):
 	index=ind
+	positive_charge=charge
 	if charge==true:
 		positive.show()
 		negative.hide()
+		
 	else:
 		positive.hide()
 		negative.show()
@@ -47,7 +50,7 @@ func _process(delta: float) -> void:
 func end_move():
 	if moved:
 		moved=false
-		Global.change_position.emit(index,position,old_position)
+		Global.change_position.emit(index,position,old_position,positive_charge,charge_number)
 		
 		
 		

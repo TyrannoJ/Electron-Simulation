@@ -144,7 +144,7 @@ func _process(delta: float) -> void:
 		#camera.position.x-=10
 
 
-func on_charge_moved(index,charge_pos,old_pos):
+func on_charge_moved(index,charge_pos,old_pos,positive,charge_number):
 	tilemap.hide()
 	for x in range(0,600):
 		if x%100==0:
@@ -155,7 +155,7 @@ func on_charge_moved(index,charge_pos,old_pos):
 			var r=pos.distance_to(old_pos)
 			var e0=8.8541878128*10e-12
 			var pot_old=0
-			if charge:
+			if positive:
 				pot_old=(1/(4*PI*e0))*1e-4/pow(r,2)
 			else:
 				pot_old=(1/(4*PI*e0))*-1e-4/pow(r,2)
@@ -164,7 +164,7 @@ func on_charge_moved(index,charge_pos,old_pos):
 			r=pos.distance_to(charge_pos)
 			
 			var pot=0
-			if charge:
+			if positive:
 				pot=(1/(4*PI*e0))*1e-4/pow(r,2)
 			else:
 				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)

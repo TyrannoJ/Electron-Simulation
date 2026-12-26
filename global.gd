@@ -5,7 +5,7 @@ var charge_objects=[]
 var moving_charge_objects=[]
 var charge_moved=false
 var potential_values=[]
-signal change_position(index,pos,old_pos)
+signal change_position(index,pos,old_pos,charge,charge_number)
 func _ready() -> void:
 	for x in range(0,600):
 		potential_values.append([])
