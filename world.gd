@@ -7,11 +7,12 @@ extends Node2D
 @onready var static_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer/static_charge
 @onready var moving_switch=$CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2/moving_charge
 @onready var tilemap=$TileMapLayer
-@onready var top_notifier=$click/Top
-@onready var bottom_notifier=$click/Bottom
-@onready var left_notifier=$click/Left
-@onready var right_notifier=$click/Right
+@onready var top_notifier=$top
+@onready var bottom_notifier=$bottom
+@onready var left_notifier=$left
+@onready var right_notifier=$right
 @onready var menu=$CanvasLayer/menu
+
 var radius=10
 
 func _ready() -> void:
@@ -19,7 +20,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
-			if camera.zoom.x>=0.5:
+			if camera.zoom.x>=1:
 				camera.zoom*=Vector2(0.9,0.9)#-=Vector2(0.05,0.05)
 		elif event.button_index==MOUSE_BUTTON_WHEEL_UP:
 			if camera.zoom.x<=5:
@@ -75,8 +76,17 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 			else:
 				test.initialize(true)
 	if event is InputEventMouseMotion and event.button_mask==MOUSE_BUTTON_MASK_MIDDLE:
-		
-		camera.position-=event.relative*1/camera.zoom
+		var moveable=true
+		if event.relative.y>0 and top_notifier.is_on_screen():
+			moveable=false
+		if event.relative.y<0 and bottom_notifier.is_on_screen():
+			moveable=false
+		if event.relative.x<0 and right_notifier.is_on_screen():
+			moveable=false
+		if event.relative.x>0 and left_notifier.is_on_screen():
+			moveable=false
+		if moveable:
+			camera.position-=event.relative*1/camera.zoom
 		
 			
 func update_potential(charge_pos,charge):
@@ -96,6 +106,7 @@ func update_potential(charge_pos,charge):
 			else:
 				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
 			Global.potential_values[x][y]+=pot
+	show_potential()
 
 func show_potential():
 	#print(Global.charges)

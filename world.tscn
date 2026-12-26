@@ -167,5 +167,21 @@ value = 1.0
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=759271475]
 tile_set = SubResource("TileSet_t4qo1")
 
+[node name="top" type="VisibleOnScreenNotifier2D" parent="." unique_id=343409459]
+position = Vector2(-19, -13)
+rect = Rect2(-10, -23, 1225, 33)
+
+[node name="bottom" type="VisibleOnScreenNotifier2D" parent="." unique_id=1274864510]
+position = Vector2(-22, 676)
+rect = Rect2(-10, -10, 1231, 20)
+
+[node name="right" type="VisibleOnScreenNotifier2D" parent="." unique_id=1628518686]
+position = Vector2(1209, 14)
+rect = Rect2(-10, -10, 20, 663)
+
+[node name="left" type="VisibleOnScreenNotifier2D" parent="." unique_id=71736286]
+position = Vector2(-43, 8)
+rect = Rect2(-10, -10, 20, 667)
+
 [connection signal="input_event" from="click" to="." method="_on_click_input_event"]
 [connection signal="value_changed" from="CanvasLayer/menu/Panel/VBoxContainer/time_slider" to="." method="_on_time_slider_value_changed"]
