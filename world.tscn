@@ -28,7 +28,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqk2v"]
-bg_color = Color(0.6, 0.6, 0.6, 0.24705882)
+bg_color = Color(0.43, 0.43, 0.43, 0.827451)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -75,6 +75,7 @@ texture = SubResource("GradientTexture2D_tlwt5")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=369769151]
 
 [node name="menu" type="Control" parent="CanvasLayer" unique_id=770637127]
+z_index = 1
 layout_mode = 3
 anchors_preset = 11
 anchor_left = 1.0

@@ -11,9 +11,11 @@ extends Node2D
 @onready var bottom_notifier=$click/Bottom
 @onready var left_notifier=$click/Left
 @onready var right_notifier=$click/Right
+@onready var menu=$CanvasLayer/menu
 var radius=10
+
 func _ready() -> void:
-	Global.moving.connect(on_charge_moved)
+	Global.change_position.connect(on_charge_moved)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
@@ -23,45 +25,26 @@ func _unhandled_input(event: InputEvent) -> void:
 			if camera.zoom.x<=5:
 				camera.zoom*=Vector2(1.1,1.1)#+=Vector2(0.05,0.05)
 	if Input.is_action_just_pressed("potential"):
-		print(Global.charges)
-		for x in range(0,600):
-			
-			for y in range(0,400):
-				var potential=0
-				for p in Global.charges:
-					var pos=Vector2(x*2+1,y*2+1)
-					var r=pos.distance_to(p[0])
-					var e0=8.8541878128*10e-12
-					var pot=0
-					if p[1]:
-						pot=(1/(4*PI*e0))*1e-4/pow(r,2)
-					else:
-						pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
-					potential+=pot
-				
-				
-					
-				if potential>10:
-					tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),1)
-				elif potential<-10:
-					tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),2)
-				else:
-					tilemap.erase_cell(Vector2i(x,y))
-					
-		tilemap.show()
-	if event is InputEventMouseButton and event.button_index==1 and event.is_released():
-		Global.moved_charges=false
+		show_potential()
+	if event is InputEventMouseButton and event.is_released() and event.button_index==1:
+		for c in Global.charge_objects:
+			c.end_move()
+		Global.charge_moved=false
+	
 		
 #func _ready() -> void:
 	#tilemap.set_cell(Vector2i(0,0),0,Vector2i(0,0),1)
 func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
+		
 		if event.button_index==1 and event.is_pressed() :
+			
 			print(Global.charges)
 			var placeable=true
 			for c in Global.charges:
 				
 				if get_global_mouse_position().distance_to(c[0]) <=14:
+					
 					placeable=false
 			if placeable:
 				var new_charge=charge.instantiate()
@@ -75,7 +58,13 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 					new_charge.initialize(true,len(Global.charges)) 
 					positive_charge=true
 				new_charge.scale=Vector2(0.5,0.5)
-				Global.charges.append([new_charge.position,positive_charge])
+				Global.charges.append([new_charge.position,positive_charge,1])
+				Global.charge_objects.append(new_charge)
+				update_potential(new_charge.position,positive_charge)
+			#else:
+				#near_charge.charge_number+=1
+				#Global.charges[near_charge.index][2]+=1
+				
 		elif event.button_index==2 and event.is_pressed():
 			var test=test_charge.instantiate()
 			test.position=get_global_mouse_position()
@@ -90,8 +79,58 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 		camera.position-=event.relative*1/camera.zoom
 		
 			
-		
+func update_potential(charge_pos,charge):
+	for x in range(0,600):
+		if x%100==0:
+			await get_tree().process_frame
 			
+		for y in range(0,400):
+			var potential=0
+			
+			var pos=Vector2(x*2+1,y*2+1)
+			var r=pos.distance_to(charge_pos)
+			var e0=8.8541878128*10e-12
+			var pot=0
+			if charge:
+				pot=(1/(4*PI*e0))*1e-4/pow(r,2)
+			else:
+				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
+			Global.potential_values[x][y]+=pot
+
+func show_potential():
+	#print(Global.charges)
+	tilemap.hide()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	
+	for x in range(0,600):
+		if x%50==0:
+			await get_tree().process_frame
+			
+		for y in range(0,400):
+			#var potential=0
+			#for p in Global.charges:
+				#var pos=Vector2(x*2+1,y*2+1)
+				#var r=pos.distance_to(p[0])
+				#var e0=8.8541878128*10e-12
+				#var pot=0
+				#if p[1]:
+					#pot=(1/(4*PI*e0))*1e-4/pow(r,2)
+				#else:
+					#pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
+				#potential+=pot
+			#
+			var potential=Global.potential_values[x][y]
+			
+				
+			if potential>10:
+				tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),1)
+			elif potential<-10:
+				tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),2)
+			else:
+				tilemap.erase_cell(Vector2i(x,y))
+				
+	tilemap.show()
 			
 func _process(delta: float) -> void:
 	pass
@@ -105,8 +144,33 @@ func _process(delta: float) -> void:
 		#camera.position.x-=10
 
 
-func on_charge_moved():
+func on_charge_moved(index,charge_pos,old_pos):
 	tilemap.hide()
+	for x in range(0,600):
+		if x%100==0:
+			await get_tree().process_frame
+			
+		for y in range(0,400):
+			var pos=Vector2(x*2+1,y*2+1)
+			var r=pos.distance_to(old_pos)
+			var e0=8.8541878128*10e-12
+			var pot_old=0
+			if charge:
+				pot_old=(1/(4*PI*e0))*1e-4/pow(r,2)
+			else:
+				pot_old=(1/(4*PI*e0))*-1e-4/pow(r,2)
+			
+			
+			r=pos.distance_to(charge_pos)
+			
+			var pot=0
+			if charge:
+				pot=(1/(4*PI*e0))*1e-4/pow(r,2)
+			else:
+				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
+			Global.potential_values[x][y]-=pot_old
+			Global.potential_values[x][y]+=pot
+	show_potential()
 
 
 func _on_time_slider_value_changed(value: float) -> void:

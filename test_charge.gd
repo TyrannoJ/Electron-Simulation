@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 	for p in Global.charges:
 		var r=position.distance_to(p[0])
 		var e0=8.8541878128*10e-12
-		var f=(1/(4*PI*e0))*1e-4/pow(r,2)
+		var f=(1/(4*PI*e0))*(1e-4*p[2])/pow(r,2)
 		
 		var dir =position.direction_to(p[0])
 		if p[1] == positive_charge:

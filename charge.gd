@@ -2,8 +2,12 @@ extends StaticBody2D
 @onready var positive=$positive
 @onready var negative=$negative
 @onready var input_area=$input_area
+@onready var charge_label=$charge_label
 var index=0
-
+var moved=false
+var charge_number=1
+var potential_timer=0
+var old_position
 func initialize(charge,ind):
 	index=ind
 	if charge==true:
@@ -17,13 +21,34 @@ func initialize(charge,ind):
 
 
 func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if event is InputEventMouseMotion and event.button_mask==MOUSE_BUTTON_MASK_LEFT:
+	if event is InputEventMouseButton and event.button_index==1 and !Global.charge_moved and event.is_pressed():
+		
+		
+		old_position=position
+		Global.charge_moved=true
+		moved=true
+	
+			
+		
+func _process(delta: float) -> void:
+	charge_label.text=str(charge_number)
+	#potential_timer+=delta
+	if moved:
 		position=get_global_mouse_position()
 		Global.charges[index][0]=position
-		Global.moving.emit()
-		Global.moved_charges=true
+		#if potential_timer>=1:
+			#print(position)
+			#print(old_position)
+			#print("")
+			#Global.change_position.emit(index,position,old_position)
+			#potential_timer=0
+			#old_position=position
+			
+func end_move():
+	if moved:
+		moved=false
+		Global.change_position.emit(index,position,old_position)
 		
-	if event is InputEventMouseButton and event.button_index==3 and event.is_released():
-		Global.moved_charges=false
-	
+		
+		
 	

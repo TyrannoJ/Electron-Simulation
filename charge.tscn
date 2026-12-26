@@ -56,4 +56,12 @@ shape = SubResource("CircleShape2D_ng6od")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1748166947]
 shape = SubResource("CircleShape2D_t4qo1")
 
+[node name="charge_label" type="Label" parent="." unique_id=1830159538]
+offset_left = -10.0
+offset_top = -21.0
+offset_right = 8.0
+offset_bottom = 21.0
+theme_override_font_sizes/font_size = 30
+text = "1"
+
 [connection signal="input_event" from="input_area" to="." method="_on_input_area_input_event"]
