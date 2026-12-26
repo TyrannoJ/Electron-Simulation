@@ -75,6 +75,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 				test.initialize(false)
 			else:
 				test.initialize(true)
+			Global.moving_charge_objects.append(test)
 	if event is InputEventMouseMotion and event.button_mask==MOUSE_BUTTON_MASK_MIDDLE:
 		var moveable=true
 		if event.relative.y>0 and top_notifier.is_on_screen():

@@ -3,7 +3,9 @@ extends RigidBody2D
 @onready var head=$head
 @onready var positive=$positive
 @onready var negative=$negative
+@onready var check_area=$check_area
 var positive_charge=false
+var sub_forces=[]
 func initialize(charge):
 	if charge==true:
 		positive.show()
@@ -15,7 +17,12 @@ func initialize(charge):
 		positive_charge=false
 		
 func _physics_process(delta: float) -> void:
+	
+		
 	var forces=[]
+	for s in sub_forces:
+		s.queue_free()
+	sub_forces.clear()
 	line.global_rotation=0
 	for p in Global.charges:
 		var r=position.distance_to(p[0])
@@ -28,6 +35,30 @@ func _physics_process(delta: float) -> void:
 		var force=dir*f
 		
 		forces.append(force)
+		var arrow:=Line2D.new()
+		arrow.width=1.5
+		if p[1]:
+			arrow.default_color=Color.from_hsv(0.0, 1.0, 1.0, 0.867)
+		else:
+			arrow.default_color=Color.from_hsv(0.642, 1.0, 1.0, 0.827)
+		arrow.global_rotation=0
+		arrow.add_point(Vector2(0,0))
+		arrow.add_point(force*3)
+		sub_forces.append(arrow)
+		arrow.z_index=1
+		add_child(arrow)
+		
+		var arrow_head:=Polygon2D.new()
+		if p[1]:
+			arrow_head.color=Color.from_hsv(0.0, 1.0, 1.0, 0.867)
+		else:
+			arrow_head.color=Color.from_hsv(0.642, 1.0, 1.0, 0.827)
+		arrow_head.polygon=PackedVector2Array([Vector2(-2,0),Vector2(2,0),Vector2(0,-6)])
+		arrow_head.position=force*3
+		arrow_head.rotation=force.angle()+PI/2
+		arrow_head.z_index=1
+		add_child(arrow_head)
+		sub_forces.append(arrow_head)
 	var final_force=Vector2.ZERO
 	for f in forces:
 		final_force+=f
@@ -36,3 +67,10 @@ func _physics_process(delta: float) -> void:
 	line.set_point_position(1,constant_force*3)
 	head.position=constant_force*3
 	head.rotation=constant_force.angle()+PI/2
+
+
+func _on_check_area_area_exited(area: Area2D) -> void:
+	
+	if area.is_in_group("field"):
+		Global.moving_charge_objects.remove_at(Global.moving_charge_objects.find(self))
+		queue_free()

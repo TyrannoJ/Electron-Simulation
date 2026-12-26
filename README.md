@@ -7,3 +7,4 @@
 - A button for plate capacitor configuration
 - grid snapping
 - let the spectator not go out of bounds
+- field lines
