@@ -8,3 +8,4 @@
 - grid snapping
 - let the spectator not go out of bounds
 - field lines
+- better potential with more colors

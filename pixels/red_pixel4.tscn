@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cnlx0q7cnuqqc"]
+
+[sub_resource type="Gradient" id="Gradient_2ox70"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(1, 0, 0, 0.15686275)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hhcb3"]
+gradient = SubResource("Gradient_2ox70")
+width = 2
+height = 2
+
+[node name="pixel_red" type="Sprite2D" unique_id=806980218]
+texture = SubResource("GradientTexture2D_hhcb3")

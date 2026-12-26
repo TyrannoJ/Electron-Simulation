@@ -36,17 +36,19 @@ func _physics_process(delta: float) -> void:
 		
 		forces.append(force)
 		var arrow:=Line2D.new()
-		arrow.width=1.5
+		arrow.width=1
 		if p[1]:
 			arrow.default_color=Color.from_hsv(0.0, 1.0, 1.0, 0.867)
 		else:
 			arrow.default_color=Color.from_hsv(0.642, 1.0, 1.0, 0.827)
-		arrow.global_rotation=0
+		
 		arrow.add_point(Vector2(0,0))
 		arrow.add_point(force*3)
 		sub_forces.append(arrow)
 		arrow.z_index=1
 		add_child(arrow)
+		arrow.z_as_relative=false
+		arrow.global_rotation=0
 		
 		var arrow_head:=Polygon2D.new()
 		if p[1]:
@@ -54,10 +56,14 @@ func _physics_process(delta: float) -> void:
 		else:
 			arrow_head.color=Color.from_hsv(0.642, 1.0, 1.0, 0.827)
 		arrow_head.polygon=PackedVector2Array([Vector2(-2,0),Vector2(2,0),Vector2(0,-6)])
-		arrow_head.position=force*3
-		arrow_head.rotation=force.angle()+PI/2
+		
+		
 		arrow_head.z_index=1
 		add_child(arrow_head)
+		arrow_head.global_position=position+3*force
+		arrow_head.global_rotation=force.angle()+PI/2
+		arrow_head.z_as_relative=false
+		#arrow_head.global_rotation=0
 		sub_forces.append(arrow_head)
 	var final_force=Vector2.ZERO
 	for f in forces:
