@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://byq1djoxru121"]
+
+[ext_resource type="Script" uid="uid://kifgv342xmvw" path="res://compass.gd" id="1_4k05d"]
+
+[node name="compass" type="Node2D" unique_id=1857871113]
+script = ExtResource("1_4k05d")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=916389444]
+points = PackedVector2Array(-15, 0, 15, 0)
+width = 4.0

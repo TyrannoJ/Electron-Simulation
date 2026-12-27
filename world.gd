@@ -13,11 +13,17 @@ extends Node2D
 @onready var right_notifier=$right
 @onready var menu=$CanvasLayer/menu
 @onready var fps_label=$CanvasLayer/menu/Panel/VBoxContainer/FPS
+@export var compass:PackedScene
 
 var radius=10
 
 func _ready() -> void:
 	Global.change_position.connect(on_charge_moved)
+	for x in range(0,1200,40):
+		for y in range(0,700,40):
+			var co=compass.instantiate()
+			co.position=Vector2(x,y)
+			add_child(co)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
@@ -41,7 +47,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 		
 		if event.button_index==1 and event.is_pressed() :
 			
-			print(Global.charges)
+			
 			var placeable=true
 			for c in Global.charges:
 				
@@ -108,34 +114,7 @@ func update_potential(charge_pos,charge):
 			else:
 				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
 			Global.potential_values[x][y]+=pot
-	#show_potential()
-
-func show_potential():
-	#print(Global.charges)
-	tilemap.hide()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	
-	for x in range(0,600):
-		if x%10==0:
-			await get_tree().process_frame
-			
-		for y in range(0,400):
-			#var potential=0
-			#for p in Global.charges:
-				#var pos=Vector2(x*2+1,y*2+1)
-				#var r=pos.distance_to(p[0])
-				#var e0=8.8541878128*10e-12
-				#var pot=0
-				#if p[1]:
-					#pot=(1/(4*PI*e0))*1e-4/pow(r,2)
-				#else:
-					#pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
-				#potential+=pot
-			#
-			var potential=Global.potential_values[x][y]
-			if potential==Global.old_potential_values[x][y]:
-				continue
+			potential=Global.potential_values[x][y]
 			var color_value=0
 			if potential>=50:
 				color_value=6
@@ -159,7 +138,52 @@ func show_potential():
 				color_value=5
 			else:
 				color_value=0
+			
+			Global.color_values[x][y]=color_value
+	print("finished")
+	
+
+func show_potential():
+	#print(Global.charges)
+	tilemap.hide()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var skip_counter=0
+	for x in range(0,600):
+		#if x%10==0:
+			#await get_tree().process_frame
+			
+		for y in range(0,400):
+		
+			var potential=Global.potential_values[x][y]
+			var color_value=Global.color_values[x][y]
+			#if potential==Global.old_potential_values[x][y]:
+				#continue
+			#var color_value=0
+			#if potential>=50:
+				#color_value=6
+			#elif potential >=10:
+				#color_value=7
+			#elif potential >=5:
+				#color_value=8
+			#elif potential >=2:
+				#color_value=9
+			#elif potential >=1:
+				#color_value=10
+			#elif potential<=-50:
+				#color_value=1
+			#elif potential<=-10:
+				#color_value=2
+			#elif potential<=-5:
+				#color_value=3
+			#elif potential<=-2:
+				#color_value=4
+			#elif potential<=-1:
+				#color_value=5
+			#else:
+				#color_value=0
 			if color_value==Global.old_color_values[x][y]:
+				skip_counter+=1
 				continue
 			else:
 				Global.old_color_values[x][y]=color_value
@@ -171,6 +195,7 @@ func show_potential():
 	for p in Global.potential_values:
 		Global.old_potential_values.append(p.duplicate())
 	tilemap.show()
+	print(skip_counter)
 			
 func _process(delta: float) -> void:
 	fps_label.text="FPS: "+str(Engine.get_frames_per_second())
@@ -210,6 +235,32 @@ func on_charge_moved(index,charge_pos,old_pos,positive,charge_number):
 				pot=(1/(4*PI*e0))*-1e-4/pow(r,2)
 			Global.potential_values[x][y]-=pot_old
 			Global.potential_values[x][y]+=pot
+			var potential=Global.potential_values[x][y]
+			var color_value=0
+			if potential>=50:
+				color_value=6
+			elif potential >=10:
+				color_value=7
+			elif potential >=5:
+				color_value=8
+			elif potential >=2:
+				color_value=9
+			elif potential >=1:
+				color_value=10
+			elif potential<=-50:
+				color_value=1
+			elif potential<=-10:
+				color_value=2
+			elif potential<=-5:
+				color_value=3
+			elif potential<=-2:
+				color_value=4
+			elif potential<=-1:
+				color_value=5
+			else:
+				color_value=0
+			
+			Global.color_values[x][y]=color_value
 	#show_potential()
 
 

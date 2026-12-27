@@ -5,6 +5,7 @@ var charge_objects=[]
 var moving_charge_objects=[]
 var charge_moved=false
 var potential_values=[]
+var color_values=[]
 var old_potential_values=[]
 var old_color_values=[]
 signal change_position(index,pos,old_pos,charge,charge_number)
@@ -13,6 +14,7 @@ func _ready() -> void:
 		potential_values.append([])
 		old_potential_values.append([])
 		old_color_values.append([])
+		color_values.append([])
 		if x%100==0:
 			await get_tree().process_frame
 			
@@ -20,3 +22,4 @@ func _ready() -> void:
 			potential_values[x].append(0)
 			old_potential_values[x].append(0)
 			old_color_values[x].append(0)
+			color_values[x].append(0)

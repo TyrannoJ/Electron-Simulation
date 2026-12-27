@@ -71,8 +71,8 @@ func _physics_process(delta: float) -> void:
 	
 	constant_force=final_force
 	line.set_point_position(1,constant_force*3)
-	head.position=constant_force*3
-	head.rotation=constant_force.angle()+PI/2
+	head.global_position=position+constant_force*3
+	head.global_rotation=constant_force.angle()+PI/2
 
 
 func _on_check_area_area_exited(area: Area2D) -> void:

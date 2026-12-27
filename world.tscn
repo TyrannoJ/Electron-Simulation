@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dsbe2e2dyydmk" path="res://world.gd" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://b55mpus2161kb" path="res://charge.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://bcynngvxok3vg" path="res://test_charge.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://byq1djoxru121" path="res://compass.tscn" id="4_70uel"]
 [ext_resource type="PackedScene" uid="uid://bewfe5qn76bpd" path="res://pixels/red_pixel.tscn" id="4_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://b8qbneemyumnq" path="res://pixels/red_pixel5.tscn" id="5_2o6r5"]
 [ext_resource type="PackedScene" uid="uid://udalpmreoadh" path="res://pixels/blue_pixel.tscn" id="5_036b0"]
@@ -66,6 +67,7 @@ sources/0 = SubResource("TileSetScenesCollectionSource_036b0")
 script = ExtResource("1_f3sb7")
 charge = ExtResource("2_fj7yv")
 test_charge = ExtResource("3_tlwt5")
+compass = ExtResource("4_70uel")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1880305747]
 position = Vector2(581, 330)
