@@ -109,7 +109,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -352.0
+offset_bottom = -322.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -186,8 +186,13 @@ value = 1.0
 layout_mode = 2
 text = "render potential"
 
+[node name="field" type="Button" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=819060743]
+layout_mode = 2
+text = "field lines"
+
 [node name="FPS" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=718316393]
 layout_mode = 2
+text = "FPS: 60"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=759271475]
 tile_set = SubResource("TileSet_t4qo1")
@@ -211,3 +216,4 @@ rect = Rect2(-10, -10, 20, 667)
 [connection signal="input_event" from="click" to="." method="_on_click_input_event"]
 [connection signal="value_changed" from="CanvasLayer/menu/Panel/VBoxContainer/time_slider" to="." method="_on_time_slider_value_changed"]
 [connection signal="pressed" from="CanvasLayer/menu/Panel/VBoxContainer/potential" to="." method="_on_potential_pressed"]
+[connection signal="pressed" from="CanvasLayer/menu/Panel/VBoxContainer/field" to="." method="_on_field_pressed"]

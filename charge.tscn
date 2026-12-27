@@ -65,4 +65,8 @@ offset_bottom = 21.0
 theme_override_font_sizes/font_size = 30
 text = "1"
 
+[node name="Line2D" type="Line2D" parent="." unique_id=573161601]
+points = PackedVector2Array(0, 0)
+width = 1.0
+
 [connection signal="input_event" from="input_area" to="." method="_on_input_area_input_event"]

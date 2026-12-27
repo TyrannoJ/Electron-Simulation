@@ -20,10 +20,12 @@ var radius=10
 func _ready() -> void:
 	Global.change_position.connect(on_charge_moved)
 	for x in range(0,1200,40):
+		Global.field_values.append([])
 		for y in range(0,700,40):
 			var co=compass.instantiate()
 			co.position=Vector2(x,y)
 			add_child(co)
+			Global.field_values[x/40].append(co)
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
@@ -65,7 +67,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 				else:
 					new_charge.initialize(true,len(Global.charges)) 
 					positive_charge=true
-				new_charge.scale=Vector2(0.5,0.5)
+				#new_charge.scale=Vector2(0.5,0.5)
 				Global.charges.append([new_charge.position,positive_charge,1])
 				Global.charge_objects.append(new_charge)
 				update_potential(new_charge.position,positive_charge)
@@ -270,3 +272,8 @@ func _on_time_slider_value_changed(value: float) -> void:
 
 func _on_potential_pressed() -> void:
 	show_potential()
+
+
+func _on_field_pressed() -> void:
+	for c in Global.charge_objects:
+		c.find_field_line()

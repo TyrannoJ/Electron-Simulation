@@ -8,6 +8,7 @@ var potential_values=[]
 var color_values=[]
 var old_potential_values=[]
 var old_color_values=[]
+var field_values=[]
 signal change_position(index,pos,old_pos,charge,charge_number)
 func _ready() -> void:
 	for x in range(0,600):

@@ -1,5 +1,6 @@
 extends Node2D
 @onready var line=$Line2D
+var field=Vector2.ZERO
 func _process(delta: float) -> void:
 	var forces=[]
 	
@@ -18,6 +19,7 @@ func _process(delta: float) -> void:
 	
 		
 	var final_force=Vector2.ZERO
+	field=final_force
 	for f in forces:
 		final_force+=f
 	line.rotation=final_force.angle()
