@@ -37,7 +37,7 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 			
 		
 func _process(delta: float) -> void:
-	find_field_line()
+	#find_field_line()
 	charge_label.text=str(charge_number)
 	#potential_timer+=delta
 	if moved:

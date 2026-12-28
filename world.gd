@@ -14,7 +14,9 @@ extends Node2D
 @onready var menu=$CanvasLayer/menu
 @onready var fps_label=$CanvasLayer/menu/Panel/VBoxContainer/FPS
 @export var compass:PackedScene
-
+@onready var grid_button=$CanvasLayer/menu/Panel/VBoxContainer/grid
+@onready var grid_map=$grid
+var grid_snapping=false
 var radius=10
 
 func _ready() -> void:
@@ -24,8 +26,13 @@ func _ready() -> void:
 		for y in range(0,700,40):
 			var co=compass.instantiate()
 			co.position=Vector2(x,y)
-			add_child(co)
+			#add_child(co)
 			Global.field_values[x/40].append(co)
+	for x in range(0,1200):
+		for y in range(0,700):
+			if x%30==0 or y%30==0:
+				grid_map.set_cell(Vector2i(x,y),0,Vector2i(0,0),1)
+				
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		if event.button_index==MOUSE_BUTTON_WHEEL_DOWN:
@@ -58,7 +65,13 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 					placeable=false
 			if placeable:
 				var new_charge=charge.instantiate()
-				new_charge.position=get_global_mouse_position()
+				if !grid_snapping:
+					new_charge.position=get_global_mouse_position()
+				else:
+					var mouse_pos=get_global_mouse_position()
+					var pos=Vector2(round_to_number(mouse_pos.x,30),round_to_number(mouse_pos.y,30))
+					new_charge.position=pos
+				print(new_charge.position)
 				var positive_charge
 				add_child(new_charge)
 				if static_switch.button_pressed:
@@ -79,7 +92,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 			var test=test_charge.instantiate()
 			test.position=get_global_mouse_position()
 			add_child(test)
-			test.scale=Vector2(0.7,0.7)
+			#test.scale=Vector2(0.7,0.7)
 			if moving_switch.button_pressed:
 				test.initialize(false)
 			else:
@@ -98,7 +111,30 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 		if moveable:
 			camera.position-=event.relative*1/camera.zoom
 		
-			
+	
+func round_to_number(num:float,round:int):
+	print(num)
+	var max=0
+	var min=0
+	for i in range(int(floorf(num)),100000):
+		if i%round==0:
+			max=i
+			break
+	for i in range(int(floorf(num)),-100000,-1):
+		if i%round==0:
+			min=i
+			break
+	var interval_max=abs(num-max)
+	var interval_min=abs(num-min)
+	print(min)
+	print(max)
+	print("")
+	if interval_max <= interval_min:
+		
+		return max
+	else:
+		
+		return min
 func update_potential(charge_pos,charge):
 	for x in range(0,600):
 		if x%100==0:
@@ -142,7 +178,7 @@ func update_potential(charge_pos,charge):
 				color_value=0
 			
 			Global.color_values[x][y]=color_value
-	print("finished")
+	#print("finished")
 	
 
 func show_potential():
@@ -277,3 +313,7 @@ func _on_potential_pressed() -> void:
 func _on_field_pressed() -> void:
 	for c in Global.charge_objects:
 		c.find_field_line()
+
+
+func _on_grid_toggled(toggled_on: bool) -> void:
+	grid_snapping=toggled_on

@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bgpcgumsks1sk" path="res://pixels/red_pixel2.tscn" id="11_ikiii"]
 [ext_resource type="PackedScene" uid="uid://c2j7bj5ajmg3o" path="res://pixels/red_pixel3.tscn" id="12_cbp6q"]
 [ext_resource type="PackedScene" uid="uid://cnlx0q7cnuqqc" path="res://pixels/red_pixel4.tscn" id="13_26xuy"]
+[ext_resource type="PackedScene" uid="uid://dgaf4mmjax3t" path="res://pixels/gray_pixel.tscn" id="15_hiqwa"]
 
 [sub_resource type="Gradient" id="Gradient_aqk2v"]
 offsets = PackedFloat32Array(0)
@@ -23,7 +24,7 @@ colors = PackedColorArray(0, 0, 0, 1)
 gradient = SubResource("Gradient_aqk2v")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hhcb3"]
-size = Vector2(1214, 661)
+size = Vector2(1191, 661)
 
 [sub_resource type="Gradient" id="Gradient_tlwt5"]
 interpolation_mode = 1
@@ -63,6 +64,13 @@ scenes/10/scene = ExtResource("5_2o6r5")
 tile_size = Vector2i(2, 2)
 sources/0 = SubResource("TileSetScenesCollectionSource_036b0")
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2u3nc"]
+scenes/1/scene = ExtResource("15_hiqwa")
+
+[sub_resource type="TileSet" id="TileSet_ho4ml"]
+tile_size = Vector2i(1, 1)
+sources/0 = SubResource("TileSetScenesCollectionSource_2u3nc")
+
 [node name="world" type="Node2D" unique_id=2068958473]
 script = ExtResource("1_f3sb7")
 charge = ExtResource("2_fj7yv")
@@ -82,12 +90,13 @@ texture = SubResource("GradientTexture2D_ckxbf")
 position = Vector2(583, 333)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="click" unique_id=1761617672]
-position = Vector2(-1, -18.5)
+position = Vector2(10.5, -18.5)
 shape = SubResource("RectangleShape2D_hhcb3")
 
 [node name="Sprite2D" type="Sprite2D" parent="click" unique_id=1719492234]
 texture_filter = 1
-scale = Vector2(9.600003, 10.4800005)
+position = Vector2(13.200114, 0)
+scale = Vector2(9.393751, 10.4800005)
 texture = SubResource("GradientTexture2D_tlwt5")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=369769151]
@@ -109,7 +118,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -322.0
+offset_bottom = -289.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -190,6 +199,10 @@ text = "render potential"
 layout_mode = 2
 text = "field lines"
 
+[node name="grid" type="CheckBox" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1851425386]
+layout_mode = 2
+text = "grid snapping"
+
 [node name="FPS" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=718316393]
 layout_mode = 2
 text = "FPS: 60"
@@ -213,7 +226,11 @@ rect = Rect2(-10, -10, 20, 663)
 position = Vector2(-43, 8)
 rect = Rect2(-10, -10, 20, 667)
 
+[node name="grid" type="TileMapLayer" parent="." unique_id=1911522374]
+tile_set = SubResource("TileSet_ho4ml")
+
 [connection signal="input_event" from="click" to="." method="_on_click_input_event"]
 [connection signal="value_changed" from="CanvasLayer/menu/Panel/VBoxContainer/time_slider" to="." method="_on_time_slider_value_changed"]
 [connection signal="pressed" from="CanvasLayer/menu/Panel/VBoxContainer/potential" to="." method="_on_potential_pressed"]
 [connection signal="pressed" from="CanvasLayer/menu/Panel/VBoxContainer/field" to="." method="_on_field_pressed"]
+[connection signal="toggled" from="CanvasLayer/menu/Panel/VBoxContainer/grid" to="." method="_on_grid_toggled"]
