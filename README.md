@@ -1,6 +1,6 @@
 # Electron Simulation
 
-This is a project to simluate charges, potential and field lines in a static electric field. To try it out, go 
+This is a project to simluate charges, potential and field lines in a static electric field. I made it because I was annoyed with how bad the ones on the web we had to use in school were. To try it out, go 
 [here to itch.io](https://tyrannoj.itch.io/electron-simulation). This is a picture of two charges with rendered potential and field lines.
 
 ![Example Picture](icon.png)
@@ -9,7 +9,6 @@ This is a project to simluate charges, potential and field lines in a static ele
 - Moving charges are moved by electric forces
 - Rendering Electric Potential
 - Electric Field lines
-
 
 ## How to 
 - There are static charges, which make the field and moving charges that move around in it
@@ -24,6 +23,11 @@ This is a project to simluate charges, potential and field lines in a static ele
 - Field lines should be rendered in real time (But they are not that good yet)
 - Compasses in the background also show the dirction of the field
 
+## How did I dod this
+- I used Godot 
+- The potential are pixels on a tilemap, the color and brightness is determined by the formula for potential and thresholds I made up, so it looks okay, I'll make them customisable in the future
+- The field lines are lines drawn from each charge (that's why they end sometimes)
+- I use the basic formulas for force and move rigid bodies with them as moving charges
 
 ## to do
 - When the mouse gets out of bounds while carrying charges
