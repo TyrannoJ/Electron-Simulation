@@ -1,5 +1,29 @@
 # Electron Simulation
 
+This is a project to simluate charges, potential and field lines in a static electric field. To try it out, go 
+[here to itch.io](https://tyrannoj.itch.io/electron-simulation). This is a picture of two charges with rendered potential and field lines.
+
+![Example Picture](icon.png)
+## Features
+- Static and moving charges
+- Moving charges are moved by electric forces
+- Rendering Electric Potential
+- Electric Field lines
+
+
+## How to 
+- There are static charges, which make the field and moving charges that move around in it
+- You can select if you want to have positive or negative ones with the flip switches in the menu
+- You can place static charges with right click
+- You can drag the static charges while holding left click
+- You can place moving charges with left click
+- You can zoom by scrolling
+- You can drag around with middle mouse button
+- In the Menu you can also render the potential (which may take a few seconds)
+- YOu can also slow time for the moving charges there
+- Field lines should be rendered in real time (But they are not that good yet)
+- Compasses in the background also show the dirction of the field
+
 
 ## to do
 - When the mouse gets out of bounds while carrying charges

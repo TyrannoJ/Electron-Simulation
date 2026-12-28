@@ -57,12 +57,14 @@ func end_move():
 		Global.change_position.emit(index,position,old_position,positive_charge,charge_number)
 		
 func find_field_line():
+	#if !positive_charge:
+		#return
 	for f in field_lines:
 		f.queue_free()
 	field_lines.clear()
-	var directions=[Vector2(-10,-10),Vector2(-10,0),Vector2(-10,10),
-					Vector2(0,-10),Vector2(0,10),
-					Vector2(10,-10),Vector2(10,0),Vector2(10,10),]
+	var directions=[Vector2(-10,-10),Vector2(-14,0),Vector2(-10,10),
+					Vector2(0,-14),Vector2(0,14),
+					Vector2(10,-10),Vector2(14,0),Vector2(10,10),]
 	field_line.clear_points()
 	field_line.add_point(Vector2(10,10))
 	for i in range (0,8):
@@ -83,7 +85,8 @@ func find_field_line():
 			#if index==0:
 				#if real_force.length()>500:
 					#print(real_force.length())
-			if real_force.length()>200 and j>50:
+			if real_force.length()>200 and j>5:
+				
 				break
 		add_child(line)
 		field_lines.append(line)
