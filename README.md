@@ -39,3 +39,5 @@ This is a project to simluate charges, potential and field lines in a static ele
 - set color values when moving
 - mobile stuff
 - real time/movement switch
+- make tiles not scenes
+- toggle field lines

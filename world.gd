@@ -31,7 +31,7 @@ func _ready() -> void:
 	for x in range(0,1200):
 		for y in range(0,700):
 			if x%30==0 or y%30==0:
-				grid_map.set_cell(Vector2i(x,y),0,Vector2i(0,0),1)
+				grid_map.set_cell(Vector2i(x,y),1,Vector2i(0,0))
 				
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
@@ -155,27 +155,27 @@ func update_potential(charge_pos,charge):
 			potential=Global.potential_values[x][y]
 			var color_value=0
 			if potential>=50:
-				color_value=6
+				color_value=Vector2i(0,0)
 			elif potential >=10:
-				color_value=7
+				color_value=Vector2i(1,0)
 			elif potential >=5:
-				color_value=8
+				color_value=Vector2i(2,0)
 			elif potential >=2:
-				color_value=9
+				color_value=Vector2i(3,0)
 			elif potential >=1:
-				color_value=10
+				color_value=Vector2i(4,0)
 			elif potential<=-50:
-				color_value=1
+				color_value=Vector2i(0,1)
 			elif potential<=-10:
-				color_value=2
+				color_value=Vector2i(1,1)
 			elif potential<=-5:
-				color_value=3
+				color_value=Vector2i(2,1)
 			elif potential<=-2:
-				color_value=4
+				color_value=Vector2i(3,1)
 			elif potential<=-1:
-				color_value=5
+				color_value=Vector2i(4,1)
 			else:
-				color_value=0
+				color_value=Vector2i(-1,-1)
 			
 			Global.color_values[x][y]=color_value
 	#print("finished")
@@ -195,38 +195,15 @@ func show_potential():
 		
 			var potential=Global.potential_values[x][y]
 			var color_value=Global.color_values[x][y]
-			#if potential==Global.old_potential_values[x][y]:
-				#continue
-			#var color_value=0
-			#if potential>=50:
-				#color_value=6
-			#elif potential >=10:
-				#color_value=7
-			#elif potential >=5:
-				#color_value=8
-			#elif potential >=2:
-				#color_value=9
-			#elif potential >=1:
-				#color_value=10
-			#elif potential<=-50:
-				#color_value=1
-			#elif potential<=-10:
-				#color_value=2
-			#elif potential<=-5:
-				#color_value=3
-			#elif potential<=-2:
-				#color_value=4
-			#elif potential<=-1:
-				#color_value=5
-			#else:
-				#color_value=0
+		
 			if color_value==Global.old_color_values[x][y]:
 				skip_counter+=1
 				continue
 			else:
 				Global.old_color_values[x][y]=color_value
-			if color_value !=0:
-				tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),color_value)
+			if color_value !=Vector2i(-1,-1):
+				#tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),color_value)
+				tilemap.set_cell(Vector2i(x,y),3,color_value)
 			else:
 				tilemap.erase_cell(Vector2i(x,y))
 	Global.old_potential_values.clear()
@@ -269,27 +246,27 @@ func on_charge_moved(index,charge_pos,old_pos,positive,charge_number):
 			var potential=Global.potential_values[x][y]
 			var color_value=0
 			if potential>=50:
-				color_value=6
+				color_value=Vector2i(0,0)
 			elif potential >=10:
-				color_value=7
+				color_value=Vector2i(1,0)
 			elif potential >=5:
-				color_value=8
+				color_value=Vector2i(2,0)
 			elif potential >=2:
-				color_value=9
+				color_value=Vector2i(3,0)
 			elif potential >=1:
-				color_value=10
+				color_value=Vector2i(4,0)
 			elif potential<=-50:
-				color_value=1
+				color_value=Vector2i(0,1)
 			elif potential<=-10:
-				color_value=2
+				color_value=Vector2i(1,1)
 			elif potential<=-5:
-				color_value=3
+				color_value=Vector2i(2,1)
 			elif potential<=-2:
-				color_value=4
+				color_value=Vector2i(3,1)
 			elif potential<=-1:
-				color_value=5
+				color_value=Vector2i(4,1)
 			else:
-				color_value=0
+				color_value=Vector2i(-1,-1)
 			
 			Global.color_values[x][y]=color_value
 	#show_potential()
@@ -303,11 +280,12 @@ func _on_potential_pressed() -> void:
 	show_potential()
 
 
-func _on_field_pressed() -> void:
-	for c in Global.charge_objects:
-		c.find_field_line()
 
 
 func _on_grid_toggled(toggled_on: bool) -> void:
 	
 	Global.grid_snapping=toggled_on
+
+
+func _on_field_toggled(toggled_on: bool) -> void:
+	Global.show_field_lines=toggled_on

@@ -41,7 +41,7 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 func _process(delta: float) -> void:
 	field_timer+=delta
 	if field_timer>=0.05:
-		if old_charges !=Global.charges:
+		if old_charges !=Global.charges and Global.show_field_lines:
 			print("a")
 			find_field_line()
 			field_timer=0
