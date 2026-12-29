@@ -179,17 +179,16 @@ func update_potential(charge_pos,charge):
 			
 			Global.color_values[x][y]=color_value
 	#print("finished")
-	
-
-func show_potential():
-	#print(Global.charges)
+	make_potential()
+func make_potential():
 	tilemap.hide()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var skip_counter=0
 	for x in range(0,600):
-		#if x%10==0:
-			#await get_tree().process_frame
+		if x%10==0:
+			print("a")
+			await get_tree().process_frame
 			
 		for y in range(0,400):
 		
@@ -209,10 +208,43 @@ func show_potential():
 	Global.old_potential_values.clear()
 	for p in Global.potential_values:
 		Global.old_potential_values.append(p.duplicate())
+	#print(skip_counter)
+	if Global.auto_potential:
+		show_potential()
+func show_potential():
+	##print(Global.charges)
+	#tilemap.hide()
+	#await get_tree().process_frame
+	#await get_tree().process_frame
+	#var skip_counter=0
+	#for x in range(0,600):
+		##if x%10==0:
+			##await get_tree().process_frame
+			#
+		#for y in range(0,400):
+		#
+			#var potential=Global.potential_values[x][y]
+			#var color_value=Global.color_values[x][y]
+		#
+			#if color_value==Global.old_color_values[x][y]:
+				#skip_counter+=1
+				#continue
+			#else:
+				#Global.old_color_values[x][y]=color_value
+			#if color_value !=Vector2i(-1,-1):
+				##tilemap.set_cell(Vector2i(x,y),0,Vector2i(0,0),color_value)
+				#tilemap.set_cell(Vector2i(x,y),3,color_value)
+			#else:
+				#tilemap.erase_cell(Vector2i(x,y))
+	#Global.old_potential_values.clear()
+	#for p in Global.potential_values:
+		#Global.old_potential_values.append(p.duplicate())
 	tilemap.show()
-	print(skip_counter)
+	#print(skip_counter)
 			
 func _process(delta: float) -> void:
+	if Global.charge_moved:
+		tilemap.hide()
 	fps_label.text="FPS: "+str(Engine.get_frames_per_second())
 	
 
@@ -269,7 +301,7 @@ func on_charge_moved(index,charge_pos,old_pos,positive,charge_number):
 				color_value=Vector2i(-1,-1)
 			
 			Global.color_values[x][y]=color_value
-	#show_potential()
+	make_potential()
 
 
 func _on_time_slider_value_changed(value: float) -> void:
@@ -289,3 +321,14 @@ func _on_grid_toggled(toggled_on: bool) -> void:
 
 func _on_field_toggled(toggled_on: bool) -> void:
 	Global.show_field_lines=toggled_on
+	if !toggled_on:
+		for c in Global.charge_objects:
+			c.delete_field_lines()
+func _on_auto_potential_toggled(toggled_on: bool) -> void:
+	Global.auto_potential=toggled_on
+
+
+func _on_field_lines_pressed() -> void:
+	for c in Global.charge_objects:
+		c.find_field_line()
+		

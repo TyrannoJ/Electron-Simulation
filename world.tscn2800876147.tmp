@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://nkslk0hgiy65"]
+
+[ext_resource type="Script" uid="uid://dsbe2e2dyydmk" path="res://world.gd" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://b55mpus2161kb" path="res://charge.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bcynngvxok3vg" path="res://test_charge.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://byq1djoxru121" path="res://compass.tscn" id="4_70uel"]
+[ext_resource type="PackedScene" uid="uid://bewfe5qn76bpd" path="res://pixels/red_pixel.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://b8qbneemyumnq" path="res://pixels/red_pixel5.tscn" id="5_2o6r5"]
+[ext_resource type="PackedScene" uid="uid://udalpmreoadh" path="res://pixels/blue_pixel.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://b5s0m2mrqnxye" path="res://pixels/blue_pixel2.tscn" id="6_70uel"]
+[ext_resource type="PackedScene" uid="uid://dxs47w4xpgs67" path="res://pixels/blue_pixel3.tscn" id="7_hiqwa"]
+[ext_resource type="PackedScene" uid="uid://dx0qov8284x0i" path="res://pixels/blue_pixel4.tscn" id="8_2u3nc"]
+[ext_resource type="PackedScene" uid="uid://d1u1cpwsb368m" path="res://pixels/blue_pixel5.tscn" id="9_udxuc"]
+[ext_resource type="PackedScene" uid="uid://bgpcgumsks1sk" path="res://pixels/red_pixel2.tscn" id="11_ikiii"]
+[ext_resource type="PackedScene" uid="uid://c2j7bj5ajmg3o" path="res://pixels/red_pixel3.tscn" id="12_cbp6q"]
+[ext_resource type="PackedScene" uid="uid://cnlx0q7cnuqqc" path="res://pixels/red_pixel4.tscn" id="13_26xuy"]
+[ext_resource type="Texture2D" uid="uid://bo1kx4ev4two8" path="res://pixels/spritesheet (3).png" id="15_2u3nc"]
+[ext_resource type="PackedScene" uid="uid://dgaf4mmjax3t" path="res://pixels/gray_pixel.tscn" id="15_hiqwa"]
+[ext_resource type="Texture2D" uid="uid://denanhijuh64a" path="res://pixels/spritesheet (4).png" id="16_udxuc"]
+[ext_resource type="Texture2D" uid="uid://b21fmj7gyqe8c" path="res://pixels/spritesheet (5).png" id="17_ikiii"]
+[ext_resource type="Texture2D" uid="uid://0d1gavn5nm7b" path="res://pixels/pixil-frame-0 (13).png" id="19_cbp6q"]
+
+[sub_resource type="Gradient" id="Gradient_aqk2v"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ckxbf"]
+gradient = SubResource("Gradient_aqk2v")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hhcb3"]
+size = Vector2(1191, 661)
+
+[sub_resource type="Gradient" id="Gradient_tlwt5"]
+interpolation_mode = 1
+colors = PackedColorArray(0, 0, 0, 1, 0.63, 0.63, 0.63, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tlwt5"]
+gradient = SubResource("Gradient_tlwt5")
+width = 128
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aqk2v"]
+bg_color = Color(0.43, 0.43, 0.43, 0.827451)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Theme" id="Theme_tlwt5"]
+Panel/styles/panel = SubResource("StyleBoxFlat_aqk2v")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_036b0"]
+scenes/1/scene = ExtResource("5_036b0")
+scenes/2/scene = ExtResource("6_70uel")
+scenes/3/scene = ExtResource("7_hiqwa")
+scenes/4/scene = ExtResource("8_2u3nc")
+scenes/5/scene = ExtResource("9_udxuc")
+scenes/6/scene = ExtResource("4_aqk2v")
+scenes/7/scene = ExtResource("11_ikiii")
+scenes/8/scene = ExtResource("12_cbp6q")
+scenes/9/scene = ExtResource("13_26xuy")
+scenes/10/scene = ExtResource("5_2o6r5")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_udxuc"]
+texture = ExtResource("15_2u3nc")
+texture_region_size = Vector2i(2, 2)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ikiii"]
+texture = ExtResource("16_udxuc")
+texture_region_size = Vector2i(2, 2)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cbp6q"]
+texture = ExtResource("17_ikiii")
+texture_region_size = Vector2i(2, 2)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_t4qo1"]
+tile_size = Vector2i(2, 2)
+sources/0 = SubResource("TileSetScenesCollectionSource_036b0")
+sources/1 = SubResource("TileSetAtlasSource_udxuc")
+sources/2 = SubResource("TileSetAtlasSource_ikiii")
+sources/3 = SubResource("TileSetAtlasSource_cbp6q")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_2u3nc"]
+scenes/1/scene = ExtResource("15_hiqwa")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_26xuy"]
+texture = ExtResource("19_cbp6q")
+texture_region_size = Vector2i(1, 1)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_ho4ml"]
+tile_size = Vector2i(1, 1)
+sources/0 = SubResource("TileSetScenesCollectionSource_2u3nc")
+sources/1 = SubResource("TileSetAtlasSource_26xuy")
+
+[node name="world" type="Node2D" unique_id=2068958473]
+script = ExtResource("1_f3sb7")
+charge = ExtResource("2_fj7yv")
+test_charge = ExtResource("3_tlwt5")
+compass = ExtResource("4_70uel")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1880305747]
+position = Vector2(581, 330)
+
+[node name="background" type="Sprite2D" parent="." unique_id=1046673990]
+visible = false
+position = Vector2(593.99994, 325.99997)
+scale = Vector2(80, 80)
+texture = SubResource("GradientTexture2D_ckxbf")
+
+[node name="click" type="Area2D" parent="." unique_id=912675474 groups=["field"]]
+position = Vector2(583, 333)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="click" unique_id=1761617672]
+position = Vector2(10.5, -18.5)
+shape = SubResource("RectangleShape2D_hhcb3")
+
+[node name="Sprite2D" type="Sprite2D" parent="click" unique_id=1719492234]
+texture_filter = 1
+position = Vector2(13.200114, 0)
+scale = Vector2(9.393751, 10.4800005)
+texture = SubResource("GradientTexture2D_tlwt5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=369769151]
+
+[node name="menu" type="Control" parent="CanvasLayer" unique_id=770637127]
+z_index = 5
+layout_mode = 3
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -226.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_tlwt5")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/menu" unique_id=1886723619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -289.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/menu/Panel" unique_id=1238055194]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.5
+offset_right = 22.5
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=587691017]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Menu"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=569004795]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Static Charges"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1902714417]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer" unique_id=1269274226]
+layout_mode = 2
+text = "positive"
+
+[node name="static_charge" type="CheckButton" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer" unique_id=836046749]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer" unique_id=1744385382]
+layout_mode = 2
+text = "negative"
+
+[node name="Label3" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1158382514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Moving Charges"
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1717990577]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2" unique_id=1092533972]
+layout_mode = 2
+text = "positive"
+
+[node name="moving_charge" type="CheckButton" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2" unique_id=1810971038]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer/HBoxContainer2" unique_id=1219302659]
+layout_mode = 2
+text = "negative"
+
+[node name="Label4" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1264681612]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Time"
+horizontal_alignment = 1
+
+[node name="time_slider" type="HSlider" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1306740014]
+layout_mode = 2
+min_value = 0.1
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="potential" type="Button" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=132061769]
+layout_mode = 2
+text = "render potential"
+
+[node name="grid" type="CheckBox" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1851425386]
+layout_mode = 2
+text = "grid snapping"
+
+[node name="field" type="CheckBox" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=1478805157]
+layout_mode = 2
+button_pressed = true
+text = "field lines"
+
+[node name="FPS" type="Label" parent="CanvasLayer/menu/Panel/VBoxContainer" unique_id=718316393]
+layout_mode = 2
+text = "FPS: 60"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=759271475]
+tile_set = SubResource("TileSet_t4qo1")
+
+[node name="top" type="VisibleOnScreenNotifier2D" parent="." unique_id=343409459]
+position = Vector2(-19, -13)
+rect = Rect2(-10, -23, 1225, 33)
+
+[node name="bottom" type="VisibleOnScreenNotifier2D" parent="." unique_id=1274864510]
+position = Vector2(-22, 676)
+rect = Rect2(-10, -10, 1231, 20)
+
+[node name="right" type="VisibleOnScreenNotifier2D" parent="." unique_id=1628518686]
+position = Vector2(1209, 14)
+rect = Rect2(-10, -10, 20, 663)
+
+[node name="left" type="VisibleOnScreenNotifier2D" parent="." unique_id=71736286]
+position = Vector2(-43, 8)
+rect = Rect2(-10, -10, 20, 667)
+
+[node name="grid" type="TileMapLayer" parent="." unique_id=1911522374]
+tile_set = SubResource("TileSet_ho4ml")
+
+[connection signal="input_event" from="click" to="." method="_on_click_input_event"]
+[connection signal="value_changed" from="CanvasLayer/menu/Panel/VBoxContainer/time_slider" to="." method="_on_time_slider_value_changed"]
+[connection signal="pressed" from="CanvasLayer/menu/Panel/VBoxContainer/potential" to="." method="_on_potential_pressed"]
+[connection signal="toggled" from="CanvasLayer/menu/Panel/VBoxContainer/grid" to="." method="_on_grid_toggled"]
+[connection signal="toggled" from="CanvasLayer/menu/Panel/VBoxContainer/field" to="." method="_on_field_toggled"]

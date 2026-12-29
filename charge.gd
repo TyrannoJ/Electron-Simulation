@@ -39,15 +39,19 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 			
 		
 func _process(delta: float) -> void:
+	
 	field_timer+=delta
 	if field_timer>=0.05:
-		if old_charges !=Global.charges and Global.show_field_lines:
-			print("a")
-			find_field_line()
-			field_timer=0
-			old_charges.clear()
-			for c in Global.charges:
-				old_charges.append(c.duplicate())
+		if old_charges !=Global.charges:
+			if Global.show_field_lines:
+				print("a")
+				find_field_line()
+				field_timer=0
+				old_charges.clear()
+				for c in Global.charges:
+					old_charges.append(c.duplicate())
+			else:
+				delete_field_lines()
 	charge_label.text=str(charge_number)
 	#potential_timer+=delta
 	if moved:
@@ -108,7 +112,7 @@ func find_field_line():
 		line.top_level=true
 		
 		field_lines.append(line)
-	
+
 func find_point_field(pos):
 	
 	var forces=[]
@@ -156,6 +160,9 @@ func round_to_number(num:float,round:int):
 		
 		return min
 		
-		
+func delete_field_lines():
+	for f in field_lines:
+		f.queue_free()
+	field_lines.clear()
 		
 	

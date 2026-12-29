@@ -12,6 +12,7 @@ var field_values=[]
 var show_field_lines=true
 signal change_position(index,pos,old_pos,charge,charge_number)
 var grid_snapping=false
+var auto_potential=false
 func _ready() -> void:
 	for x in range(0,600):
 		potential_values.append([])
