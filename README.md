@@ -38,3 +38,4 @@ This is a project to simluate charges, potential and field lines in a static ele
 - better potential with more colors
 - set color values when moving
 - mobile stuff
+- real time/movement switch

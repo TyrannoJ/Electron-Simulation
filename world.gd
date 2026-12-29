@@ -16,7 +16,7 @@ extends Node2D
 @export var compass:PackedScene
 @onready var grid_button=$CanvasLayer/menu/Panel/VBoxContainer/grid
 @onready var grid_map=$grid
-var grid_snapping=false
+
 var radius=10
 
 func _ready() -> void:
@@ -65,7 +65,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 					placeable=false
 			if placeable:
 				var new_charge=charge.instantiate()
-				if !grid_snapping:
+				if !Global.grid_snapping:
 					new_charge.position=get_global_mouse_position()
 				else:
 					var mouse_pos=get_global_mouse_position()
@@ -128,7 +128,7 @@ func round_to_number(num:float,round:int):
 	var interval_min=abs(num-min)
 	print(min)
 	print(max)
-	print("")
+	
 	if interval_max <= interval_min:
 		
 		return max
@@ -237,14 +237,7 @@ func show_potential():
 			
 func _process(delta: float) -> void:
 	fps_label.text="FPS: "+str(Engine.get_frames_per_second())
-	#if Input.is_action_pressed("up") :
-		#camera.position.y-=10
-	#if Input.is_action_pressed("down") :
-		#camera.position.y+=10
-	#if Input.is_action_pressed("right") :
-		#camera.position.x+=10
-	#if Input.is_action_pressed("left") :
-		#camera.position.x-=10
+	
 
 
 func on_charge_moved(index,charge_pos,old_pos,positive,charge_number):
@@ -316,4 +309,5 @@ func _on_field_pressed() -> void:
 
 
 func _on_grid_toggled(toggled_on: bool) -> void:
-	grid_snapping=toggled_on
+	
+	Global.grid_snapping=toggled_on

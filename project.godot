@@ -13,7 +13,7 @@ config_version=5
 config/name="Electron Simulation"
 run/main_scene="uid://nkslk0hgiy65"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://3eysnavqgb2m"
 
 [autoload]
 

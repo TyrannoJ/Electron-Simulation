@@ -11,6 +11,8 @@ var potential_timer=0
 var old_position
 var positive_charge=false
 var field_lines=[]
+var field_timer=0
+var old_charges=[]
 func initialize(charge,ind):
 	index=ind
 	positive_charge=charge
@@ -37,11 +39,24 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 			
 		
 func _process(delta: float) -> void:
-	#find_field_line()
+	field_timer+=delta
+	if field_timer>=0.05:
+		if old_charges !=Global.charges:
+			print("a")
+			find_field_line()
+			field_timer=0
+			old_charges.clear()
+			for c in Global.charges:
+				old_charges.append(c.duplicate())
 	charge_label.text=str(charge_number)
 	#potential_timer+=delta
 	if moved:
-		position=get_global_mouse_position()
+		if !Global.grid_snapping:
+			position=get_global_mouse_position()
+		else:
+			var mouse_pos=get_global_mouse_position()
+			var pos=Vector2(round_to_number(mouse_pos.x,30),round_to_number(mouse_pos.y,30))
+			position=pos
 		Global.charges[index][0]=position
 		#if potential_timer>=1:
 			#print(position)
@@ -66,16 +81,17 @@ func find_field_line():
 					Vector2(0,-14),Vector2(0,14),
 					Vector2(10,-10),Vector2(14,0),Vector2(10,10),]
 	field_line.clear_points()
-	field_line.add_point(Vector2(10,10))
+	#field_line.add_point(position+Vector2(10,10))
 	for i in range (0,8):
 		var line=Line2D.new()
+		
 		line.width=1
-		line.add_point(directions[i])
+		line.add_point(self.to_global(directions[i]))
 		for j in range(0,1000):
 			
 			var pos=line.get_point_position(line.get_point_count()-1)
 			
-			var real_force=find_point_field(self.to_global(pos))
+			var real_force=find_point_field(pos)
 			var force=real_force.normalized()*5
 			#if index==0:
 				#print(len(field_line.points))
@@ -89,6 +105,8 @@ func find_field_line():
 				
 				break
 		add_child(line)
+		line.top_level=true
+		
 		field_lines.append(line)
 	
 func find_point_field(pos):
@@ -114,6 +132,29 @@ func find_point_field(pos):
 		final_force+=f
 	return final_force
 	
+func round_to_number(num:float,round:int):
+	print(num)
+	var max=0
+	var min=0
+	for i in range(int(floorf(num)),100000):
+		if i%round==0:
+			max=i
+			break
+	for i in range(int(floorf(num)),-100000,-1):
+		if i%round==0:
+			min=i
+			break
+	var interval_max=abs(num-max)
+	var interval_min=abs(num-min)
+	print(min)
+	print(max)
+	print("")
+	if interval_max <= interval_min:
+		
+		return max
+	else:
+		
+		return min
 		
 		
 		

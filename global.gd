@@ -10,6 +10,7 @@ var old_potential_values=[]
 var old_color_values=[]
 var field_values=[]
 signal change_position(index,pos,old_pos,charge,charge_number)
+var grid_snapping=false
 func _ready() -> void:
 	for x in range(0,600):
 		potential_values.append([])
