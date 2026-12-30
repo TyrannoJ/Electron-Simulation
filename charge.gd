@@ -13,6 +13,7 @@ var positive_charge=false
 var field_lines=[]
 var field_timer=0
 var old_charges=[]
+var line_ends=[]
 func initialize(charge,ind):
 	index=ind
 	positive_charge=charge
@@ -40,18 +41,18 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 		
 func _process(delta: float) -> void:
 	
-	field_timer+=delta
-	if field_timer>=0.05:
-		if old_charges !=Global.charges:
-			if Global.show_field_lines:
-				print("a")
-				find_field_line()
-				field_timer=0
-				old_charges.clear()
-				for c in Global.charges:
-					old_charges.append(c.duplicate())
-			else:
-				delete_field_lines()
+	#field_timer+=delta
+	#if field_timer>=0.05:
+		#if old_charges !=Global.charges:
+			#if Global.show_field_lines:
+				#print("a")
+				##find_field_line()
+				#field_timer=0
+				#old_charges.clear()
+				#for c in Global.charges:
+					#old_charges.append(c.duplicate())
+			#else:
+				#delete_field_lines()
 	charge_label.text=str(charge_number)
 	#potential_timer+=delta
 	if moved:
@@ -81,16 +82,14 @@ func find_field_line():
 	for f in field_lines:
 		f.queue_free()
 	field_lines.clear()
-	var directions=[Vector2(-10,-10),Vector2(-14,0),Vector2(-10,10),
-					Vector2(0,-14),Vector2(0,14),
-					Vector2(10,-10),Vector2(14,0),Vector2(10,10),]
+	var directions=[0,PI/6,PI/3,PI/2,2*PI/3,5*PI/6,-PI,-PI/6,-PI/3,-PI/2,-2*PI/3,-5*PI/6]
 	field_line.clear_points()
 	#field_line.add_point(position+Vector2(10,10))
-	for i in range (0,8):
+	for i in range (0,12):
 		var line=Line2D.new()
 		
 		line.width=1
-		line.add_point(self.to_global(directions[i]))
+		line.add_point(self.to_global(Vector2(cos(directions[i])*14,sin(directions[i])*14)))
 		for j in range(0,1000):
 			
 			var pos=line.get_point_position(line.get_point_count()-1)
@@ -106,6 +105,9 @@ func find_field_line():
 				#if real_force.length()>500:
 					#print(real_force.length())
 			if real_force.length()>200 and j>5:
+				
+				break
+			if pos.x <-10 or pos.x >1200 or pos.y <-10 or pos.y>700:
 				
 				break
 		add_child(line)

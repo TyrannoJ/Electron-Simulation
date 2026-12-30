@@ -34,10 +34,12 @@ This is a project to simluate charges, potential and field lines in a static ele
 - A button for plate capacitor configuration
 - grid snapping
 - let the spectator not go out of bounds
-- field lines
-- better potential with more colors
 - set color values when moving
 - mobile stuff
 - real time/movement switch
 - make tiles not scenes
-- toggle field lines
+- stronger charges
+- better field lines
+- not cheating auto potential
+- deleting charges
+- check dual comparison on field lines

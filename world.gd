@@ -16,8 +16,10 @@ extends Node2D
 @export var compass:PackedScene
 @onready var grid_button=$CanvasLayer/menu/Panel/VBoxContainer/grid
 @onready var grid_map=$grid
-
+var field_timer=0
+var field_lines=[]
 var radius=10
+var old_charges=[]
 
 func _ready() -> void:
 	Global.change_position.connect(on_charge_moved)
@@ -187,7 +189,7 @@ func make_potential():
 	var skip_counter=0
 	for x in range(0,600):
 		if x%10==0:
-			print("a")
+			
 			await get_tree().process_frame
 			
 		for y in range(0,400):
@@ -243,6 +245,18 @@ func show_potential():
 	#print(skip_counter)
 			
 func _process(delta: float) -> void:
+	field_timer+=delta
+	if field_timer>=0.05:
+		if old_charges !=Global.charges:
+			if Global.show_field_lines:
+				
+				find_field_line()
+				field_timer=0
+				old_charges.clear()
+				for c in Global.charges:
+					old_charges.append(c.duplicate())
+			else:
+				delete_field_lines()
 	if Global.charge_moved:
 		tilemap.hide()
 	fps_label.text="FPS: "+str(Engine.get_frames_per_second())
@@ -322,13 +336,99 @@ func _on_grid_toggled(toggled_on: bool) -> void:
 func _on_field_toggled(toggled_on: bool) -> void:
 	Global.show_field_lines=toggled_on
 	if !toggled_on:
-		for c in Global.charge_objects:
-			c.delete_field_lines()
+		old_charges=[]
+		delete_field_lines()
+		#for c in Global.charge_objects:
+			#c.delete_field_lines()
 func _on_auto_potential_toggled(toggled_on: bool) -> void:
 	Global.auto_potential=toggled_on
 
 
 func _on_field_lines_pressed() -> void:
-	for c in Global.charge_objects:
-		c.find_field_line()
+	#for c in Global.charge_objects:
+		#c.find_field_line()
+	find_field_line()
 		
+func find_field_line():
+	#if !positive_charge:
+		#return
+	var start_points=[]
+	var end_points=[]
+	for f in field_lines:
+		f.queue_free()
+	field_lines.clear()
+	var directions=[0,PI/6,PI/3,PI/2,2*PI/3,5*PI/6,-PI,-PI/6,-PI/3,-PI/2,-2*PI/3,-5*PI/6]
+	
+	for c in Global.charge_objects:
+		for i in range (0,12):
+			var line=Line2D.new()
+			
+			line.width=1
+			line.add_point(c.to_global(Vector2(cos(directions[i])*14,sin(directions[i])*14)))
+			start_points.append(line.get_point_position(line.get_point_count()-1))
+			for j in range(0,1000):
+				
+				var pos=line.get_point_position(line.get_point_count()-1)
+				
+				var real_force=find_point_field(pos,c.positive_charge)
+				var force=real_force.normalized()*5
+				#if index==0:
+					#print(len(field_line.points))
+					#print(pos)
+					#print(force)
+				line.add_point(pos+force)
+				#if index==0:
+					#if real_force.length()>500:
+						#print(real_force.length())
+				if real_force.length()>200 and j>5:
+					end_points.append(pos+force)
+					break
+				if pos.x <0 or pos.x >1180 or pos.y <0 or pos.y>650:
+					end_points.append(pos+force)
+					break
+			add_child(line)
+			line.top_level=true
+			
+			field_lines.append(line)
+	var flags=[]
+	for i in range(0,len(end_points)):
+		var near=false
+		
+		for j in range(0,len(start_points)):
+			if end_points[i].distance_to(start_points[j]) <4:
+				if end_points[j].distance_to(start_points[i]) <4: #think about
+					print(i)
+					start_points[i]=Vector2(-100,-100)
+					near=true
+		flags.append(near)
+	for i in range(0,len(field_lines)):
+		#if flags[i]:
+			#field_lines[i].default_color=Color(1.0, 0.0, 0.883, 1.0)
+		field_lines[i].visible=!flags[i]
+func find_point_field(pos,positive_charge):
+	
+	var forces=[]
+	
+	
+	for p in Global.charges:
+		var r=pos.distance_to(p[0])
+		var e0=8.8541878128*10e-12
+		var f=(1/(4*PI*e0))*(1e-4*p[2])/pow(r,2)
+		
+		var dir =pos.direction_to(p[0])
+		if p[1] ==positive_charge:
+			dir=-dir
+		var force=dir*f
+		
+		forces.append(force)
+	
+		
+	var final_force=Vector2.ZERO
+	for f in forces:
+		final_force+=f
+	return final_force
+		
+func delete_field_lines():
+	for f in field_lines:
+		f.queue_free()
+	field_lines.clear()
