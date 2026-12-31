@@ -18,6 +18,7 @@ extends Node2D
 @onready var grid_map=$grid
 var field_timer=0
 var field_lines=[]
+var arrow_heads=[]
 var radius=10
 var old_charges=[]
 
@@ -73,7 +74,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 					var mouse_pos=get_global_mouse_position()
 					var pos=Vector2(round_to_number(mouse_pos.x,30),round_to_number(mouse_pos.y,30))
 					new_charge.position=pos
-				print(new_charge.position)
+				
 				var positive_charge
 				add_child(new_charge)
 				if static_switch.button_pressed:
@@ -115,7 +116,7 @@ func _on_click_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 		
 	
 func round_to_number(num:float,round:int):
-	print(num)
+	
 	var max=0
 	var min=0
 	for i in range(int(floorf(num)),100000):
@@ -128,8 +129,7 @@ func round_to_number(num:float,round:int):
 			break
 	var interval_max=abs(num-max)
 	var interval_min=abs(num-min)
-	print(min)
-	print(max)
+	
 	
 	if interval_max <= interval_min:
 		
@@ -139,10 +139,11 @@ func round_to_number(num:float,round:int):
 		return min
 func update_potential(charge_pos,charge):
 	for x in range(0,600):
-		if x%100==0:
+		if x%50==0:
 			await get_tree().process_frame
-			
+		#print(Engine.get_process_frames())
 		for y in range(0,400):
+			
 			var potential=0
 			
 			var pos=Vector2(x*2+1,y*2+1)
@@ -342,6 +343,8 @@ func _on_field_toggled(toggled_on: bool) -> void:
 			#c.delete_field_lines()
 func _on_auto_potential_toggled(toggled_on: bool) -> void:
 	Global.auto_potential=toggled_on
+	if toggled_on:
+		show_potential()
 
 
 func _on_field_lines_pressed() -> void:
@@ -352,11 +355,16 @@ func _on_field_lines_pressed() -> void:
 func find_field_line():
 	#if !positive_charge:
 		#return
+	var arrow_size=PackedVector2Array([Vector2(-3,0),Vector2(3,0),Vector2(0,9)])
 	var start_points=[]
 	var end_points=[]
 	for f in field_lines:
 		f.queue_free()
 	field_lines.clear()
+	for ar in arrow_heads:
+		for a in ar:
+			a.queue_free()
+	arrow_heads.clear()
 	var directions=[0,PI/6,PI/3,PI/2,2*PI/3,5*PI/6,-PI,-PI/6,-PI/3,-PI/2,-2*PI/3,-5*PI/6]
 	
 	for c in Global.charge_objects:
@@ -366,6 +374,7 @@ func find_field_line():
 			line.width=1
 			line.add_point(c.to_global(Vector2(cos(directions[i])*14,sin(directions[i])*14)))
 			start_points.append(line.get_point_position(line.get_point_count()-1))
+			var current_arrow_heads=[]
 			for j in range(0,1000):
 				
 				var pos=line.get_point_position(line.get_point_count()-1)
@@ -380,31 +389,84 @@ func find_field_line():
 				#if index==0:
 					#if real_force.length()>500:
 						#print(real_force.length())
+				if j%20==0:
+					var arrow_head:=Polygon2D.new()
+					
+						
+					arrow_head.polygon=arrow_size
+
+					arrow_head.z_index=1
+					add_child(arrow_head)
+					if !c.positive_charge:
+						arrow_head.global_rotation=force.angle()+PI/2
+					else:
+						arrow_head.global_rotation=force.angle()-PI/2
+					arrow_head.global_position=pos+force
+					arrow_head.z_as_relative=false
+					current_arrow_heads.append(arrow_head)
+					
+				#if j==2 and !c.positive_charge:
+					#
+					#var arrow_head:=Polygon2D.new()
+					#
+						#
+					#arrow_head.polygon=PackedVector2Array([Vector2(-2,0),Vector2(2,0),Vector2(0,-6)])
+#
+					#arrow_head.z_index=1
+					#add_child(arrow_head)
+					#
+					#arrow_head.global_rotation=force.angle()-PI/2
+					#arrow_head.global_position=pos+force
+					#arrow_head.z_as_relative=false
+					#current_arrow_heads.append(arrow_head)
+				var end=false
 				if real_force.length()>200 and j>5:
-					end_points.append(pos+force)
-					break
+					end=true
 				if pos.x <0 or pos.x >1180 or pos.y <0 or pos.y>650:
+					end=true
+				
+				if end:
 					end_points.append(pos+force)
+					#if c.positive_charge:
+						#var arrow_head:=Polygon2D.new()
+						#
+							#
+						#arrow_head.polygon=PackedVector2Array([Vector2(-2,0),Vector2(2,0),Vector2(0,-6)])
+#
+						#arrow_head.z_index=1
+						#add_child(arrow_head)
+						#
+						#arrow_head.global_rotation=force.angle()+PI/2
+						#arrow_head.global_position=line.points[len(line.points)-4]
+						#arrow_head.z_as_relative=false
+						#current_arrow_heads.append(arrow_head)
 					break
 			add_child(line)
 			line.top_level=true
-			
+			arrow_heads.append(current_arrow_heads)
 			field_lines.append(line)
 	var flags=[]
 	for i in range(0,len(end_points)):
 		var near=false
 		
+		
 		for j in range(0,len(start_points)):
 			if end_points[i].distance_to(start_points[j]) <4:
-				if end_points[j].distance_to(start_points[i]) <4: #think about
-					print(i)
+				if end_points[j].distance_to(start_points[i]) <6: #think about
+					
 					start_points[i]=Vector2(-100,-100)
 					near=true
 		flags.append(near)
+	if len(field_lines) !=len(flags):
+		return
 	for i in range(0,len(field_lines)):
 		#if flags[i]:
 			#field_lines[i].default_color=Color(1.0, 0.0, 0.883, 1.0)
+			#arrow_heads[i].color=Color(1.0, 0.0, 0.883, 1.0)
+		
 		field_lines[i].visible=!flags[i]
+		for a in arrow_heads[i]:
+			a.visible=!flags[i]
 func find_point_field(pos,positive_charge):
 	
 	var forces=[]
@@ -432,3 +494,8 @@ func delete_field_lines():
 	for f in field_lines:
 		f.queue_free()
 	field_lines.clear()
+	
+	for ar in arrow_heads:
+		for a in ar:
+			a.queue_free()
+	arrow_heads.clear()

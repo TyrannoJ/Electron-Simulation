@@ -6,6 +6,9 @@ extends RigidBody2D
 @onready var check_area=$check_area
 var positive_charge=false
 var sub_forces=[]
+var old_position
+var moved=false
+
 func initialize(charge):
 	if charge==true:
 		positive.show()
@@ -17,6 +20,9 @@ func initialize(charge):
 		positive_charge=false
 		
 func _physics_process(delta: float) -> void:
+	if moved:
+		
+		position=get_global_mouse_position()
 	
 		
 	var forces=[]
@@ -68,8 +74,10 @@ func _physics_process(delta: float) -> void:
 	var final_force=Vector2.ZERO
 	for f in forces:
 		final_force+=f
-	
-	constant_force=final_force
+	if !moved:
+		constant_force=final_force
+	else:
+		constant_force=Vector2.ZERO
 	line.set_point_position(1,constant_force*3)
 	head.global_position=position+constant_force*3
 	head.global_rotation=constant_force.angle()+PI/2
@@ -78,5 +86,14 @@ func _physics_process(delta: float) -> void:
 func _on_check_area_area_exited(area: Area2D) -> void:
 	
 	if area.is_in_group("field"):
+		
 		Global.moving_charge_objects.remove_at(Global.moving_charge_objects.find(self))
 		queue_free()
+		
+func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.button_index==1 and !Global.charge_moved and event.is_pressed():
+		
+		
+		old_position=position
+		#Global.charge_moved=true
+		moved=true

@@ -14,6 +14,7 @@ var field_lines=[]
 var field_timer=0
 var old_charges=[]
 var line_ends=[]
+var destruction=false
 func initialize(charge,ind):
 	index=ind
 	positive_charge=charge
@@ -40,7 +41,8 @@ func _on_input_area_input_event(viewport: Node, event: InputEvent, shape_idx: in
 			
 		
 func _process(delta: float) -> void:
-	
+	if destruction and !moved:
+		delete_charge()
 	#field_timer+=delta
 	#if field_timer>=0.05:
 		#if old_charges !=Global.charges:
@@ -166,5 +168,16 @@ func delete_field_lines():
 	for f in field_lines:
 		f.queue_free()
 	field_lines.clear()
+	
+func delete_charge():
+	Global.charges.pop_at(index)
+	Global.charge_objects.pop_at(index)
+	queue_free()
 		
 	
+
+
+func _on_check_area_area_exited(area: Area2D) -> void:
+	if area.is_in_group("field"):
+		destruction=true
+		

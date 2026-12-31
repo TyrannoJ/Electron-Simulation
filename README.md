@@ -23,7 +23,7 @@ This is a project to simluate charges, potential and field lines in a static ele
 - Field lines should be rendered in real time (But they are not that good yet)
 - Compasses in the background also show the dirction of the field
 
-## How did I dod this
+## How did I do this
 - I used Godot 
 - The potential are pixels on a tilemap, the color and brightness is determined by the formula for potential and thresholds I made up, so it looks okay, I'll make them customisable in the future
 - The field lines are lines drawn from each charge (that's why they end sometimes)
@@ -43,3 +43,4 @@ This is a project to simluate charges, potential and field lines in a static ele
 - not cheating auto potential
 - deleting charges
 - check dual comparison on field lines
+- field line directions
